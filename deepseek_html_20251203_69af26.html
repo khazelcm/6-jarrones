@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Jarrones - Gestión Financiera Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4a6491">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-piggy-bank"></i> Método de los 6 Jarrones</h1>
+            <p class="subtitle">Gestión financiera inteligente - Sistema híbrido</p>
+            <div class="total-acumulado" id="total-acumulado-info" style="display: none;">
+                <p><i class="fas fa-chart-line"></i> Total acumulado: <strong id="total-acumulado-text">$0</strong></p>
+                <p><i class="fas fa-list"></i> Entradas registradas: <strong id="total-entradas">0</strong></p>
+            </div>
+        </header>
+
+        <!-- Selección de Modo -->
+        <section class="modo-section">
+            <div class="card">
+                <h2><i class="fas fa-cogs"></i> Selecciona el Modo de Cálculo</h2>
+                <div class="modo-opciones">
+                    <div class="modo-card modo-activo" data-modo="normal">
+                        <div class="modo-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>Normal</h3>
+                        <p>Cálculo individual e independiente</p>
+                        <div class="modo-selected">
+                            <i class="fas fa-check"></i> Seleccionado
+                        </div>
+                    </div>
+                    
+                    <div class="modo-card" data-modo="acumular">
+                        <div class="modo-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Acumular</h3>
+                        <p>Suma al total y recalcula distribución</p>
+                    </div>
+                    
+                    <div class="modo-card" data-modo="multiples">
+                        <div class="modo-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Múltiples</h3>
+                        <p>Registra cada ingreso por separado</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de entrada -->
+        <section class="input-section">
+            <div class="card">
+                <h2><i class="fas fa-money-bill-wave"></i> Ingresar Monto</h2>
+                
+                <!-- Campo para concepto (solo visible en modo múltiples) -->
+                <div class="input-group" id="concepto-group" style="display: none;">
+                    <label for="concepto">
+                        <i class="fas fa-tag"></i> Concepto o descripción
+                    </label>
+                    <input type="text" id="concepto" placeholder="Ej: Salario enero, Venta, Extra, etc.">
+                </div>
+                
+                <div class="input-group">
+                    <label for="ingreso">
+                        <i class="fas fa-dollar-sign"></i> Monto a ingresar
+                    </label>
+                    <div class="input-with-icon">
+                        <span class="currency">$</span>
+                        <input type="number" id="ingreso" placeholder="Ej: 2500" min="0" step="100" value="3000">
+                    </div>
+                </div>
+                
+                <div class="modo-info" id="modo-info">
+                    <p><i class="fas fa-info-circle"></i> <span id="modo-desc">Cálculo individual independiente</span></p>
+                </div>
+                
+                <div class="button-group">
+                    <button id="calcular" class="btn btn-primary">
+                        <i class="fas fa-play-circle"></i> Ejecutar
+                    </button>
+                    <button id="limpiar" class="btn btn-secondary">
+                        <i class="fas fa-broom"></i> Limpiar
+                    </button>
+                    <button id="ver-totales" class="btn btn-info">
+                        <i class="fas fa-chart-bar"></i> Ver Totales
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="results-section" id="resultados" style="display: none;">
+            <h2><i class="fas fa-chart-pie"></i> Resultados de la Distribución</h2>
+            
+            <!-- Info del cálculo actual -->
+            <div class="info-calc-card" id="info-calculo">
+                <div class="info-calc-item">
+                    <span>Modo:</span>
+                    <strong id="modo-actual">Normal</strong>
+                </div>
+                <div class="info-calc-item">
+                    <span>Monto:</span>
+                    <strong id="monto-actual">$0</strong>
+                </div>
+                <div class="info-calc-item" id="concepto-actual-item" style="display: none;">
+                    <span>Concepto:</span>
+                    <strong id="concepto-actual">-</strong>
+                </div>
+            </div>
+            
+            <!-- Resumen total -->
+            <div class="summary-card">
+                <div class="total-box">
+                    <h3>Total para distribuir</h3>
+                    <p id="total-ingresos" class="total-amount">$0.00</p>
+                </div>
+                <div class="total-box">
+                    <h3>Total distribuido</h3>
+                    <p id="total-distribuido" class="total-amount">$0.00</p>
+                </div>
+            </div>
+
+            <!-- Incremento (solo en modo acumular) -->
+            <div class="incremento-container" id="incremento-container" style="display: none;">
+                <h3><i class="fas fa-arrow-up"></i> Incremento Aplicado</h3>
+                <div class="incremento-grid" id="incremento-grid">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Jarrones -->
+            <div class="jarrones-grid" id="jarrones-container">
+                <!-- Se llena dinámicamente -->
+            </div>
+
+            <!-- Gráfico -->
+            <div class="chart-container">
+                <h3><i class="fas fa-chart-bar"></i> Visualización</h3>
+                <div class="chart-box">
+                    <canvas id="distribucionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Historial y Entradas -->
+            <div class="history-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="entradas">Entradas</button>
+                    <button class="tab-btn" data-tab="historial">Historial de Cálculos</button>
+                    <button class="tab-btn" data-tab="resumen">Resumen General</button>
+                </div>
+                
+                <div class="tab-content active" id="entradas-tab">
+                    <h3><i class="fas fa-layer-group"></i> Entradas Registradas</h3>
+                    <div class="entradas-actions">
+                        <button id="exportar-entradas" class="btn btn-outline">
+                            <i class="fas fa-file-export"></i> Exportar
+                        </button>
+                        <button id="limpiar-entradas" class="btn btn-outline">
+                            <i class="fas fa-trash"></i> Limpiar Todo
+                        </button>
+                    </div>
+                    <div class="entradas-list" id="entradas-lista">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="historial-tab">
+                    <h3><i class="fas fa-history"></i> Historial</h3>
+                    <div class="history-list" id="historial-lista">
+                        <!-- Historial se llena aquí -->
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="resumen-tab">
+                    <h3><i class="fas fa-chart-line"></i> Resumen General</h3>
+                    <div class="resumen-grid" id="resumen-general">
+                        <!-- Resumen general se llena aquí -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información del método -->
+        <section class="info-section">
+            <div class="card">
+                <h2><i class="fas fa-info-circle"></i> ¿Cómo usar los 3 modos?</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon" style="background-color: #4a6491;">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h4>Modo Normal</h4>
+                        <p>Para cálculos únicos. Ej: "¿Cómo distribuir mi salario de $3,000?"</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon" style="background-color: #06D6A0;">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h4>Modo Acumular</h4>
+                        <p>Para sumar ingresos extras. Ej: "Recibí $500 extra, ¿cómo queda mi total?"</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon" style="background-color: #9D4EDD;">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h4>Modo Múltiples</h4>
+                        <p>Para llevar registro detallado de todos tus ingresos mensuales</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="app-info">
+                    <h4><i class="fas fa-mobile-alt"></i> Instalar App</h4>
+                    <p>Para instalar en tu celular:</p>
+                    <ol>
+                        <li>Abre en Chrome/Edge</li>
+                        <li>Toca "Compartir" → "Agregar a pantalla de inicio"</li>
+                        <li>¡Listo! Tendrás un ícono como app nativa</li>
+                    </ol>
+                </div>
+                <div class="footer-links">
+                    <button id="exportar-pdf" class="footer-link">
+                        <i class="fas fa-file-pdf"></i> PDF
+                    </button>
+                    <button id="compartir" class="footer-link">
+                        <i class="fas fa-share-alt"></i> Compartir
+                    </button>
+                    <button id="resetear-app" class="footer-link">
+                        <i class="fas fa-redo"></i> Reiniciar
+                    </button>
+                </div>
+            </div>
+            <p class="copyright">© 2024 6 Jarrones App - Basado en T. Harv Eker</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registrado'))
+                    .catch(err => console.log('Error SW:', err));
+            });
+        }
+    </script>
+</body>
+</html>

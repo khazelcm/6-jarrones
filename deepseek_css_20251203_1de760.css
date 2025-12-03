@@ -1,0 +1,403 @@
+/* Añade esto al CSS existente */
+
+/* Modo selección */
+.modo-section {
+    margin-bottom: 30px;
+}
+
+.modo-opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.modo-card {
+    background: #f8f9fa;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.modo-card:hover {
+    transform: translateY(-5px);
+    border-color: #4a6491;
+}
+
+.modo-card.modo-activo {
+    border-color: #4a6491;
+    background: #4a6491;
+    color: white;
+}
+
+.modo-card.modo-activo .modo-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.modo-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 1.5rem;
+    color: #4a6491;
+}
+
+.modo-activo .modo-icon {
+    color: white;
+}
+
+.modo-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.modo-card p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.modo-activo p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.modo-selected {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #06D6A0;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    display: none;
+}
+
+.modo-activo .modo-selected {
+    display: block;
+}
+
+.modo-info {
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    border-left: 4px solid #4a6491;
+}
+
+/* Info del cálculo */
+.info-calc-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    border: 2px solid #e0e0e0;
+}
+
+.info-calc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.info-calc-item:last-child {
+    border-bottom: none;
+}
+
+/* Incremento */
+.incremento-container {
+    background: #e8f5e9;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 2px solid #06D6A0;
+}
+
+.incremento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.incremento-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #06D6A0;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.tab-btn {
+    padding: 15px 25px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    color: #4a6491;
+}
+
+.tab-btn.active {
+    color: #4a6491;
+    border-bottom-color: #4a6491;
+    background: #f8f9fa;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Entradas */
+.entradas-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.entradas-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.entrada-item {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border-left: 4px solid #4a6491;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.3s;
+}
+
+.entrada-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.entrada-info h4 {
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.entrada-info p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.entrada-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-small {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.btn-view {
+    background: #4a6491;
+    color: white;
+}
+
+.btn-delete {
+    background: #ff6b6b;
+    color: white;
+}
+
+.btn-small:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Resumen general */
+.resumen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.resumen-item {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border-top: 5px solid;
+}
+
+.resumen-item h4 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.resumen-item .amount {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.resumen-item .percentage {
+    font-size: 1rem;
+    color: #666;
+    background: #f8f9fa;
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Total acumulado en header */
+.total-acumulado {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.total-acumulado p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+/* Footer mejorado */
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+.app-info {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.app-info h4 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.app-info ol {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.app-info li {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.footer-link {
+    padding: 12px 20px;
+    background: #4a6491;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.footer-link:hover {
+    background: #2c3e50;
+    transform: translateY(-2px);
+}
+
+/* Botones adicionales */
+.btn-info {
+    background: linear-gradient(90deg, #17a2b8, #138496);
+    color: white;
+}
+
+.btn-info:hover {
+    background: linear-gradient(90deg, #138496, #117a8b);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modo-opciones {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-calc-card {
+        grid-template-columns: 1fr;
+    }
+    
+    .tabs {
+        flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+    }
+}
